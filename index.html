@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOMETHING · 썸씽</title>
+<meta name="description" content="썸씽은 연애에서 시작해 인간관계와 사회 속 의사소통을 분석하는 디지털 미디어 회사입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  document.documentElement.classList.add("js");
+  // 로딩 화면은 방문(탭)당 한 번만: 신청 페이지에 갔다 돌아올 때는 바로 보여줌
+  try { if (sessionStorage.getItem("seen")) document.documentElement.classList.add("seen"); } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- 로고 심볼: 반짝이 별 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="-10 -10 20 20">
+    <path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>
+  </symbol>
+</svg>
+
+<!-- 첫 로딩 화면: S 모노그램 + 이름 + 채워지는 선 -->
+<div class="loader" aria-hidden="true">
+  <svg class="mono" viewBox="0 0 200 140">
+    <ellipse cx="100" cy="70" rx="88" ry="44" transform="rotate(-12 100 70)" fill="none" stroke="#f6dbe6" stroke-width="1.4"/>
+    <text x="100" y="99" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="84" fill="#f6dbe6">S</text>
+    <use href="#spark" x="158" y="12" width="22" height="22" fill="#f6dbe6"/>
+    <use href="#spark" x="16" y="100" width="26" height="26" fill="#f6dbe6"/>
+  </svg>
+  <p class="loader-name serif">SOMETHING</p>
+  <span class="loader-line"></span>
+  <p class="loader-status"><span id="gauge-text">연애 게이지 채우는 중…</span> <b id="gauge-num">0%</b></p>
+  <p class="loader-caption">DIGITAL MEDIA — 관계와 소통을 분석합니다</p>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand serif" href="#top">SOMETHING</a>
+    <a class="pill" href="apply.html"><span class="dot"></span>참여자 모집 중</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="card glow hero reveal">
+      <svg viewBox="0 0 720 220" role="img" aria-label="SOMETHING 로고">
+        <ellipse cx="360" cy="112" rx="330" ry="62" transform="rotate(-6 360 112)" fill="none" stroke="#1c0d14" stroke-width="1.6"/>
+        <text x="360" y="140" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="92" letter-spacing="2" fill="#1c0d14">SOMETHING</text>
+        <use class="spark" href="#spark" x="640" y="34" width="26" height="26" fill="#1c0d14"/>
+        <use class="spark" href="#spark" x="38" y="150" width="32" height="32" fill="#1c0d14"/>
+        <use class="spark" href="#spark" x="70" y="40" width="16" height="16" fill="#fff"/>
+        <use class="spark" href="#spark" x="660" y="170" width="14" height="14" fill="#fff"/>
+      </svg>
+      <p class="label">Digital Media</p>
+      <p class="roles"><span class="hl" id="role" aria-hidden="true">연애</span><span class="sr-only">연애, 관계, 소통</span>의 언어를 분석합니다</p>
+      <button class="pause" type="button" id="pause" aria-pressed="false">Ⅱ 움직임 멈추기</button>
+      <p class="lead">사람과 사람 사이에 오가는 <strong>‘무언가’</strong>를 들여다봅니다.<br>연애에서 시작해, 관계와 소통을 분석합니다.</p>
+      <a class="btn" href="#recruit">리서치 참여하기 <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+
+    <section id="about" class="reveal">
+      <span class="pill"><span class="dot"></span>ABOUT</span>
+      <h2 class="about-title">설렘의 순간에서<br>
+        <span class="select"><span class="hl">관계의 언어</span>로<i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i><span class="select-tag" aria-hidden="true">관계 · 소통</span></span>
+      </h2>
+      <!-- 디자인 툴처럼 떠다니는 두 사람의 커서: 사람 사이의 소통 -->
+      <span class="peer peer-me" aria-hidden="true"><svg viewBox="0 0 31 36"><path d="M3 2 28 22 16 23 11 34Z"/></svg><b>나</b></span>
+      <span class="peer peer-you" aria-hidden="true"><svg viewBox="0 0 31 36"><path d="M3 2 28 22 16 23 11 34Z"/></svg><b>너</b></span>
+      <p class="intro">썸씽은 연애 콘텐츠로 출발했습니다. 사람들이 어떻게 마음을 표현하고, 오해하고, 다시 이해하는지 이야기를 모으다 보니 질문이 넓어졌습니다. 이제 우리는 연애를 넘어 친구, 가족, 동료, 사회 속에서 오가는 의사소통을 분석하고, 더 나은 관계를 돕는 콘텐츠와 인사이트를 만듭니다.</p>
+    </section>
+  </div>
+
+  <section id="work" class="night-panel">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="big-outline serif" aria-hidden="true">ROADMAP</div>
+    <div class="wrap">
+      <div class="meta" aria-hidden="true"><span>● SOMETHING / WHAT WE DO</span><span>ROADMAP <b>2026</b></span></div>
+      <div class="reveal">
+        <span class="pill"><span class="dot"></span>WHAT WE DO</span>
+        <h2>썸씽이 <span class="hl">하는 일</span></h2>
+      </div>
+      <div class="stack">
+        <article class="card stack-card" style="--i:0">
+          <span class="tab">STEP 01</span>
+          <div>
+            <h3>연애 콘텐츠 <span class="badge">진행 중</span></h3>
+            <p>실제 연애 경험과 가치관 인터뷰를 바탕으로, 공감되고 새로운 시각의 연애 콘텐츠를 만듭니다.</p>
+          </div>
+          <div class="step serif" aria-hidden="true">01</div>
+        </article>
+        <article class="card stack-card" style="--i:1">
+          <span class="tab">STEP 02</span>
+          <div>
+            <h3>인간관계 분석</h3>
+            <p>친구, 가족, 동료 등 다양한 관계에서 반복되는 패턴과 갈등의 원인을 연구합니다.</p>
+          </div>
+          <div class="step serif" aria-hidden="true">02</div>
+        </article>
+        <article class="card stack-card" style="--i:2">
+          <span class="tab">STEP 03</span>
+          <div>
+            <h3>소통 인사이트</h3>
+            <p>사회에서 필요한 의사소통 방식을 분석해, 누구나 활용할 수 있는 인사이트로 정리합니다.</p>
+          </div>
+          <div class="step serif" aria-hidden="true">03</div>
+        </article>
+      </div>
+      <div class="meta end" aria-hidden="true"><span>◇ END OF ROADMAP</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="recruit">
+      <div class="reveal">
+        <span class="pill"><span class="dot"></span>NOW RECRUITING</span>
+        <h2>연애 콘텐츠 리서치<br><span class="hl">참여자 모집</span></h2>
+        <p class="intro">실제 연애 경험부터 이상적으로 생각하는 연애까지, 솔직한 생각과 이야기를 들려주세요. 연애 경험이 없어도 괜찮습니다. 각자가 가진 관계에 대한 관점 자체가 소중한 자료가 됩니다.</p>
+      </div>
+
+      <div class="facts reveal">
+        <div class="card fact"><strong>30~60분</strong><span>개별 인터뷰 시간</span></div>
+        <div class="card fact"><strong>1:1</strong><span>대면으로 진행</span></div>
+        <div class="card fact"><strong>당일</strong><span>적격자 급여 지급</span></div>
+      </div>
+
+      <div class="card glow recruit reveal">
+        <h3>이런 분께 추천해요</h3>
+        <ul class="who">
+          <li>연애 경험은 없지만, 연애에 대한 생각은 있는 분</li>
+          <li>연애에 대한 마음이 없는 분</li>
+          <li>자신의 연애 경험과 이야기를 나누고 싶은 분</li>
+          <li>연애에 대한 자신만의 가치관과 생각이 있는 분</li>
+          <li>다양한 사람들의 연애 방식과 생각에 관심이 있는 분</li>
+        </ul>
+        <p class="note">누군가에게는 평범한 연애 이야기가, 누군가에게는 관계를 이해하는 새로운 자료가 됩니다.</p>
+      </div>
+
+      <div class="flow-head reveal">
+        <span class="meta-ink">✳ 참여 방법 / 01—04</span>
+        <span class="pill"><span class="dot"></span>대면 진행</span>
+      </div>
+      <div class="flow">
+        <!-- 스크롤에 맞춰 그려지는 핑크 선 -->
+        <svg class="flow-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path id="flow-line" pathLength="1" d="M0 60C150 0 250 120 400 60S650 0 800 60 950 120 1000 60"/>
+        </svg>
+        <article class="card flow-card c1 reveal">
+          <span class="flow-no">01 / 신청</span>
+          <svg class="flow-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4"/><path d="M16 16h16M16 23h16M16 30h9"/><path d="m28 33 3 3 6-7"/></svg>
+          <h3>참여 신청</h3>
+          <p>참여를 신청하고 사전 안내를 확인해 주세요.</p>
+          <span class="chips"><em>온라인 신청</em><em>사전 안내</em></span>
+        </article>
+        <article class="card flow-card c2 reveal" style="transition-delay:.1s">
+          <span class="flow-no">02 / 인터뷰</span>
+          <svg class="flow-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="17" r="6"/><circle cx="32" cy="17" r="6"/><path d="M5 38c1-7 6-10 11-10s9 3 10 7M22 35c1-4 5-7 10-7s10 3 11 10"/></svg>
+          <h3>1:1 대면 인터뷰</h3>
+          <p>개별 대면 인터뷰를 약 30~60분 진행합니다.</p>
+          <span class="chips"><em>1:1 대면</em><em>30~60분</em></span>
+        </article>
+        <article class="card flow-card c3 reveal" style="transition-delay:.2s">
+          <span class="flow-no">03 / 이야기</span>
+          <svg class="flow-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h26v18H16l-8 7v-7H6z"/><path d="M36 18h6v16h-3v6l-7-6H22v-3"/></svg>
+          <h3>경험과 가치관</h3>
+          <p>연애 경험과 가치관에 관한 질문에 솔직하게 답해 주세요.</p>
+          <span class="chips"><em>경험 없어도 OK</em></span>
+        </article>
+        <article class="card flow-card c4 reveal" style="transition-delay:.3s">
+          <span class="flow-no">04 / 지급</span>
+          <svg class="flow-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="24" rx="4"/><circle cx="24" cy="25" r="5"/><path d="M11 19v12M37 19v12"/></svg>
+          <h3>당일 급여 지급</h3>
+          <p>인터뷰를 마치고 적격자로 확인되면 당일 급여를 지급합니다.</p>
+          <span class="chips"><em>당일 지급</em></span>
+        </article>
+      </div>
+      <p class="flow-cta reveal"><a class="btn" href="apply.html">참여 신청하기 <span class="arrow" aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="faq">
+      <div class="faq-grid">
+        <div class="reveal">
+          <span class="pill"><span class="dot"></span>FAQ</span>
+          <h2>궁금한 점,<br><span class="hl">미리 답해요</span></h2>
+          <p class="intro">신청 전에 많이 묻는 질문을 모았어요.</p>
+        </div>
+        <div class="card faq reveal">
+          <details name="faq" open>
+            <summary><span class="no">01</span>연애 경험이 없어도 참여할 수 있나요?<span class="chev" aria-hidden="true"></span></summary>
+            <p>네. 연애 경험이 없어도, 연애에 마음이 없어도 괜찮아요. 관계에 대한 각자의 생각 자체가 소중한 자료가 됩니다.</p>
+          </details>
+          <details name="faq">
+            <summary><span class="no">02</span>인터뷰는 어떻게 진행되나요?<span class="chev" aria-hidden="true"></span></summary>
+            <p>신청 후 사전 안내를 드리고, 1:1 대면으로 약 30~60분 동안 연애 경험과 가치관에 관한 질문에 답해 주시면 됩니다.</p>
+          </details>
+          <details name="faq">
+            <summary><span class="no">03</span>급여는 언제 받나요?<span class="chev" aria-hidden="true"></span></summary>
+            <p>인터뷰를 마친 뒤 적격자로 확인되면 당일 지급됩니다.</p>
+          </details>
+          <details name="faq">
+            <summary><span class="no">04</span>입력한 개인정보는 어떻게 쓰이나요?<span class="chev" aria-hidden="true"></span></summary>
+            <p>참여자 선정과 인터뷰 일정 연락에만 쓰이며, 모집이 끝나면 파기됩니다.</p>
+          </details>
+          <div class="faq-foot meta-ink"><span>✳ 솔직한 이야기 환영</span><span>4 QUESTIONS</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact" class="contact">
+    <div class="big serif" aria-hidden="true">SOMETHING</div>
+    <div class="wrap contact-grid">
+      <div class="card glow contact-copy reveal">
+        <p class="label">Contact</p>
+        <h2 class="serif">Say something.</h2>
+        <p>제휴, 인터뷰 참여, 기타 문의 모두 환영합니다.</p>
+      </div>
+      <div class="reveal">
+        <div class="card tilt-card">
+          <div class="tilt-top"><span class="pill"><span class="dot"></span>참여자 모집 중</span><span class="meta-ink">NO. 001</span></div>
+          <span class="sticker" aria-hidden="true">✦</span>
+          <h3>당신의 이야기가<br>콘텐츠가 됩니다.</h3>
+          <p>연애 경험이 없어도 괜찮아요. 관계에 대한 생각을 들려주세요.</p>
+          <a class="btn dark" href="apply.html">지금 신청하기 <span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="meta-ink">대면 · 30~60분 · 당일 지급</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 SOMETHING. All rights reserved. · <a href="admin.html">운영자 로그인</a></footer>
+
+<nav class="dock" aria-label="주요 메뉴">
+  <a href="#top"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>홈</a>
+  <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>소개</a>
+  <a href="#work"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3z"/></svg>하는 일</a>
+  <a href="#recruit"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>모집</a>
+  <a href="#faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>FAQ</a>
+  <a class="cta" href="apply.html"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>신청</a>
+</nav>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 스크롤하면 요소가 떠오르며 나타남
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  const startReveal = () => {
+    drawHero();
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  };
+
+  // 첫 화면: 이름표 단 커서들이 사각형 틀을 드래그해 그리면, 그 틀 안에 내용이 채워짐
+  function drawHero() {
+    const hero = document.querySelector(".hero");
+    if (still) return;
+    hero.classList.add("in", "drawing");
+    const base = hero.getBoundingClientRect();
+    const jobs = [
+      [hero.querySelector("svg"), "LOGO", "c-ink"],
+      [hero.querySelector(".roles"), "WORD", "c-pink"],
+      [hero.querySelector(".lead"), "STORY", "c-white"],
+      [hero.querySelector(".btn"), "ACTION", "c-soft"],
+    ];
+    const done = jobs.map(([el, name, color], n) => {
+      // 글줄은 블록 전체 폭 대신 실제 글자가 차지한 만큼만 틀로 감쌈
+      let r = el.getBoundingClientRect();
+      if (el.tagName === "P") { const rg = document.createRange(); rg.selectNodeContents(el); r = rg.getBoundingClientRect(); }
+      const pad = 8;
+      const w = r.width + pad * 2, h = r.height + pad * 2;
+      const d = document.createElement("div");
+      d.className = "draw " + color;
+      d.setAttribute("aria-hidden", "true");
+      d.style.left = r.left - base.left - pad + "px";
+      d.style.top = r.top - base.top - pad + "px";
+      if (r.right - base.left + pad > base.width - 110) d.classList.add("flip"); // 오른쪽 끝이면 이름표를 커서 왼쪽에
+      d.innerHTML = '<span class="draw-box"><i></i><i></i><i></i><i></i></span>' +
+        '<span class="draw-cur"><svg viewBox="0 0 31 36"><path d="M3 2 28 22 16 23 11 34Z"/></svg><b>' + name + "</b></span>";
+      hero.appendChild(d);
+      const opts = { duration: 750, delay: 150 + n * 280, easing: "cubic-bezier(.6,0,.25,1)", fill: "both" };
+      d.querySelector(".draw-cur").animate(
+        [{ transform: "translate(-30px,-24px)", opacity: 0 }, { transform: "translate(0,0)", opacity: 1, offset: .2 }, { transform: `translate(${w}px,${h}px)`, opacity: 1 }], opts);
+      return d.querySelector(".draw-box").animate([{ width: 0, height: 0 }, { width: w + "px", height: h + "px" }], opts)
+        .finished.then(() => el.classList.add("drawn"));
+    });
+    Promise.all(done)
+      .then(() => new Promise((r) => setTimeout(r, 700)))
+      .then(() => {
+        const rest = [...hero.children].filter((el) => !el.classList.contains("draw"));
+        rest.forEach((el) => el.classList.add("drawn")); // 라벨·멈춤 버튼도 부드럽게 나타남
+        hero.classList.remove("drawing");
+        hero.querySelectorAll(".draw").forEach((d) => d.animate([{ opacity: 1 }, { opacity: 0 }], 400).finished.then(() => d.remove()));
+        setTimeout(() => rest.forEach((el) => el.classList.remove("drawn")), 600);
+      });
+  }
+
+  // 로딩 화면: 선이 다 차고 글꼴이 준비되면 걷히고, 그다음 페이지 요소가 떠오름
+  const loader = document.querySelector(".loader");
+  if (still || document.documentElement.classList.contains("seen")) {
+    loader.remove();
+    startReveal();
+  } else {
+    // 게이지 숫자를 막대(CSS: 0.2초 뒤 1.2초 동안 ease-in-out)와 같은 속도로 올림
+    const num = document.getElementById("gauge-num");
+    const label = document.getElementById("gauge-text");
+    const t0 = performance.now() + 200;
+    const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+    (function step(now) {
+      const p = Math.min(Math.max((now - t0) / 1200, 0), 1);
+      num.textContent = Math.round(ease(p) * 100) + "%";
+      if (p < 1) requestAnimationFrame(step);
+      else label.textContent = "연애 게이지 충전 완료!";
+    })(performance.now());
+
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const ready = Promise.all([wait(1900), document.fonts ? document.fonts.ready : null]);
+    Promise.race([ready, wait(3000)]).then(() => { // 글꼴이 늦어도 3초면 넘어감
+      loader.classList.add("done");
+      startReveal();
+      try { sessionStorage.setItem("seen", "1"); } catch (e) {}
+      setTimeout(() => loader.remove(), 800);
+    });
+  }
+
+  // 히어로의 단어가 연애 → 관계 → 소통으로 바뀜 (멈춤 버튼 제공)
+  const words = ["연애", "관계", "소통"];
+  const role = document.getElementById("role");
+  const pause = document.getElementById("pause");
+  let i = 0, timer = null;
+  const tick = () => {
+    role.classList.add("out");
+    setTimeout(() => { i = (i + 1) % words.length; role.textContent = words[i]; role.classList.remove("out"); }, 250);
+  };
+  const play = (on) => {
+    clearInterval(timer);
+    timer = on ? setInterval(tick, 2200) : null;
+    pause.setAttribute("aria-pressed", String(!on));
+    pause.textContent = on ? "Ⅱ 움직임 멈추기" : "▶ 다시 움직이기";
+    document.documentElement.classList.toggle("paused", !on);
+  };
+  pause.addEventListener("click", () => play(!timer));
+  play(!still);
+
+  // 참여 방법 카드 사이의 핑크 선: 스크롤한 만큼 그려짐
+  const flow = document.querySelector(".flow");
+  const line = document.getElementById("flow-line");
+  const draw = () => {
+    const r = flow.getBoundingClientRect();
+    const p = still ? 1 : Math.min(Math.max((innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.4), 0), 1);
+    line.style.strokeDashoffset = 1 - p;
+  };
+  addEventListener("scroll", draw, { passive: true });
+  draw();
+
+  // 하단 메뉴에서 지금 보고 있는 섹션 표시
+  const links = [...document.querySelectorAll(".dock a[href^='#']")];
+  const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = e.target.dataset.nav;
+    links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  // 화면 가운데를 지나는 구역 → 켜질 메뉴 (문의 구역은 모집과 함께 묶음)
+  [[".hero", "top"], ["#about", "about"], ["#work", "work"], ["#recruit", "recruit"], ["#faq", "faq"], ["#contact", "faq"]]
+    .forEach(([sel, nav]) => { const el = document.querySelector(sel); el.dataset.nav = nav; spy.observe(el); });
+</script>
+</body>
+</html>

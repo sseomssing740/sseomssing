@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>참여 신청 · SOMETHING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand serif" href="index.html">SOMETHING</a>
+  </div>
+</header>
+
+<main class="wrap page">
+  <p class="label">Apply</p>
+  <h2>연애 콘텐츠 리서치 참여 신청</h2>
+  <p class="intro">신청해 주시면 입력하신 연락처로 인터뷰 일정을 안내드립니다. 인터뷰는 대면으로 약 30~60분 진행됩니다.</p>
+
+  <div class="card">
+    <div id="done" hidden>
+      <p class="label">Thank you</p>
+      <h2>신청이 접수되었습니다</h2>
+      <p class="intro">입력하신 연락처로 인터뷰 일정을 안내드릴게요.</p>
+      <a class="btn" href="index.html">홈으로</a>
+    </div>
+    <form class="form" id="apply-form">
+      <label>이름
+        <input name="name" required maxlength="50" autocomplete="name">
+      </label>
+      <label>연락처
+        <input name="phone" type="tel" required pattern="[0-9\- ]{9,20}" placeholder="010-0000-0000" autocomplete="tel">
+      </label>
+      <label>출생연도
+        <input name="birth_year" type="number" required min="1940" max="2012" placeholder="예: 1998">
+      </label>
+      <label>성별 <span class="opt">선택</span>
+        <select name="gender">
+          <option value="">선택 안 함</option>
+          <option>여성</option>
+          <option>남성</option>
+          <option>응답 안 함</option>
+        </select>
+      </label>
+      <label>연애 경험 <span class="opt">선택</span>
+        <select name="experience">
+          <option value="">선택 안 함</option>
+          <option>있음</option>
+          <option>없음</option>
+        </select>
+      </label>
+      <label>인터뷰 가능한 요일·시간
+        <input name="availability" required maxlength="200" placeholder="예: 평일 저녁 7시 이후, 토요일 오후">
+      </label>
+      <label>남기고 싶은 말 <span class="opt">선택</span>
+        <textarea name="message" maxlength="1000"></textarea>
+      </label>
+
+      <dl class="consent">
+        <dt>개인정보 수집·이용 안내</dt>
+        <dd>수집 항목: 이름, 연락처, 출생연도, 성별, 연애 경험 유무, 인터뷰 가능 시간, 남기고 싶은 말</dd>
+        <dd>이용 목적: 리서치 참여자 선정 및 인터뷰 일정 연락</dd>
+        <!-- TODO: 실제 보유 기간으로 확정 -->
+        <dd>보유 기간: 모집 종료 후 지체 없이 파기</dd>
+        <dd>동의를 거부할 수 있으며, 거부 시 참여 신청이 불가합니다.</dd>
+      </dl>
+      <label class="check">
+        <input type="checkbox" name="consent" value="yes" required> 개인정보 수집·이용에 동의합니다.
+      </label>
+
+      <p class="errors" id="error" role="alert"></p>
+      <button class="btn" type="submit">신청하기</button>
+    </form>
+  </div>
+</main>
+
+<script>
+  // 구글 Apps Script 웹 앱 주소 (Code.gs를 새로 배포하면 주소가 바뀔 수 있음, README.md 참고)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmaII2VEMr-jTwfeiEzPG9x_i0iGwrbwVPBDh_pmNi5z9Tt2RSiuNIP7LvK5-qIV0Y9g/exec";
+
+  const form = document.getElementById("apply-form");
+  const error = document.getElementById("error");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector("button");
+    button.disabled = true;
+    button.textContent = "보내는 중…";
+    error.textContent = "";
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.errors.join(" "));
+      form.hidden = true;
+      document.getElementById("done").hidden = false;
+      window.scrollTo(0, 0);
+    } catch (err) {
+      error.textContent = err instanceof TypeError || err instanceof SyntaxError
+        ? "전송에 실패했어요. 잠시 후 다시 시도해 주세요."
+        : err.message;
+      button.disabled = false;
+      button.textContent = "신청하기";
+    }
+  });
+</script>
+</body>
+</html>
