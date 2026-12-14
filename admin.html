@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214c">
+<link rel="stylesheet" href="style.css?v=20261214d">
 </head>
 <body>
 <header>
@@ -72,7 +72,7 @@
   </div>
 </main>
 
-<script src="style-questions.js?v=20261214c"></script>
+<script src="style-questions.js?v=20261214d"></script>
 <script>
   // apply.html과 같은 구글 Apps Script 웹 앱 주소
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmaII2VEMr-jTwfeiEzPG9x_i0iGwrbwVPBDh_pmNi5z9Tt2RSiuNIP7LvK5-qIV0Y9g/exec";
@@ -95,7 +95,7 @@
           tr.lastChild.className = lastClass;
           return tr;
         })
-      : [Object.assign(document.createElement("tr"), { innerHTML: `<td colspan="${headers.length}">${empty}</td>` })]));
+      : [Object.assign(document.createElement("tr"), { innerHTML: `<td colspan="${headers.length}" style="white-space:normal">${empty}</td>` })]));
   }
 
   async function load() {
@@ -110,7 +110,6 @@
       data.style ? "아직 테스트 결과가 없습니다." : "Apps Script를 새 버전으로 배포하면 테스트 결과가 보여요.", "answers");
     $("style-count").textContent = style.rows.length;
     styleData = data.style || null;
-    $("export-all").hidden = !(styleData && styleData.rows.length);
     // 마지막 칸(81개 응답 숫자)을 '응답 보기' 버튼으로 바꿈
     if (data.style) [...$("style-rows").children].forEach((tr, i) => {
       const row = style.rows[i];
@@ -141,6 +140,10 @@
 
   // 전체: 한 사람이 한 줄, 유형별 점수 + 81문항 점수(테스트 화면 순서 Q1~Q81)
   function exportAll() {
+    // 저장이 안 되는 이유를 바로 알려줌
+    if (typeof TYPES === "undefined") return alert("style-questions.js 파일이 GitHub에 없어요. 저장소 맨 위 폴더에 올려 주세요.");
+    if (!styleData) return alert("Apps Script(Code.gs)를 '배포 관리 → 새 버전'으로 다시 배포해 주세요.");
+    if (!styleData.rows.length) return alert("아직 저장할 테스트 결과가 없어요.");
     const qHead = ORDER.map(([t, q], i) => `Q${i + 1}. ${TYPES[t].qs[q]}`);
     const head = styleData.headers.slice(0, -1).concat(qHead);
     const rows = styleData.rows.map((r) => r.slice(0, -1).concat(String(r[r.length - 1]).split("").map(Number)));
@@ -148,6 +151,7 @@
   }
   // 한 사람: 81문항을 유형별로
   function exportOne() {
+    if (typeof TYPES === "undefined") return alert("style-questions.js 파일이 GitHub에 없어요. 저장소 맨 위 폴더에 올려 주세요.");
     const row = current, answers = String(row[row.length - 1]);
     const rows = [["이름", row[1]], ["응답일시", row[0]], ["결과 유형", row[2]], [], ["유형", "번호", "문항", "점수", "응답"]];
     TYPES.forEach((type, t) => type.qs.forEach((text, q) => {
@@ -160,6 +164,7 @@
   // 응답 문자열의 i번째 숫자 = 테스트 화면 (i+1)번 문항 = ORDER[i]의 유형·문항
   function showDetail(row) {
     current = row;
+    if (typeof TYPES === "undefined") return alert("style-questions.js 파일이 GitHub에 없어요. 저장소 맨 위 폴더에 올려 주세요.");
     const answers = String(row[row.length - 1]);
     $("detail-title").textContent = `${row[1] || "(이름 없음)"} · ${row[0]} · ${row[2]}`;
     $("detail-body").replaceChildren(...TYPES.map((type, t) => {
