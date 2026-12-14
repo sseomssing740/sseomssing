@@ -35,8 +35,8 @@
       <label>연락처
         <input name="phone" type="tel" required pattern="[0-9\- ]{9,20}" placeholder="010-0000-0000" autocomplete="tel">
       </label>
-      <label>출생연도
-        <input name="birth_year" type="number" required min="1940" max="2012" placeholder="예: 1998">
+      <label>생년월일
+        <input name="birth_date" type="date" required min="1940-01-01" max="2012-12-31">
       </label>
       <label>성별 <span class="opt">선택</span>
         <select name="gender">
@@ -62,7 +62,7 @@
 
       <dl class="consent">
         <dt>개인정보 수집·이용 안내</dt>
-        <dd>수집 항목: 이름, 연락처, 출생연도, 성별, 연애 경험 유무, 인터뷰 가능 시간, 남기고 싶은 말</dd>
+        <dd>수집 항목: 이름, 연락처, 생년월일, 성별, 연애 경험 유무, 인터뷰 가능 시간, 남기고 싶은 말</dd>
         <dd>이용 목적: 리서치 참여자 선정 및 인터뷰 일정 연락</dd>
         <!-- TODO: 실제 보유 기간으로 확정 -->
         <dd>보유 기간: 모집 종료 후 지체 없이 파기</dd>
