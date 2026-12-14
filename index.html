@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214c">
+<link rel="stylesheet" href="style.css?v=20261214d">
 <script>
   document.documentElement.classList.add("js");
 </script>
@@ -255,8 +255,7 @@
 
   // 첫 화면: 이름표 단 커서들이 사각형 틀을 드래그해 그리면, 그 틀 안에 내용이 채워짐
   function drawHero() {
-    const hero = document.querySelector(".hero");
-    if (still) return;
+    const hero = document.querySelector(".hero"); // 짧은 1회 연출이라 '동작 줄이기'에서도 보여줌
     hero.classList.add("in", "drawing");
     const base = hero.getBoundingClientRect();
     const jobs = [
@@ -301,11 +300,7 @@
   const loader = document.querySelector(".loader");
   const num = document.getElementById("gauge-num");
   const label = document.getElementById("gauge-text");
-  if (still) { // '동작 줄이기' 설정: 움직임 없이 꽉 찬 게이지로 보여줌
-    num.textContent = "100%";
-    label.textContent = "연애 게이지 충전 완료!";
-  } else {
-    // 게이지 숫자를 막대(CSS: 0.2초 뒤 1.2초 동안 ease-in-out)와 같은 속도로 올림
+  { // 게이지 숫자를 막대(CSS: 0.2초 뒤 1.2초 동안 ease-in-out)와 같은 속도로 올림 ('동작 줄이기'에서도 보여줌)
     const t0 = performance.now() + 200;
     const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
     (function step(now) {
