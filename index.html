@@ -8,27 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261214b">
 <script>
   document.documentElement.classList.add("js");
 </script>
 </head>
 <body>
 
-<!-- 로고 심볼: 반짝이 별 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="spark" viewBox="-10 -10 20 20">
-    <path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>
-  </symbol>
-</svg>
-
 <!-- 첫 로딩 화면: S 모노그램 + 이름 + 채워지는 선 -->
 <div class="loader" aria-hidden="true">
   <svg class="mono" viewBox="0 0 200 140">
     <ellipse cx="100" cy="70" rx="88" ry="44" transform="rotate(-12 100 70)" fill="none" stroke="#f6dbe6" stroke-width="1.4"/>
     <text x="100" y="99" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="84" fill="#f6dbe6">S</text>
-    <use href="#spark" x="158" y="12" width="22" height="22" fill="#f6dbe6"/>
-    <use href="#spark" x="16" y="100" width="26" height="26" fill="#f6dbe6"/>
+    <g transform="translate(169 23) scale(1.1)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#f6dbe6"/></g>
+    <g transform="translate(29 113) scale(1.3)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#f6dbe6"/></g>
   </svg>
   <p class="loader-name serif">SOMETHING</p>
   <span class="loader-line"></span>
@@ -39,7 +32,10 @@
 <header>
   <div class="wrap">
     <a class="brand serif" href="#top">SOMETHING</a>
-    <a class="pill" href="apply.html"><span class="dot"></span>참여자 모집 중</a>
+    <nav class="head-links">
+      <a class="pill pill-pink" href="style-test.html">♡ 나의 스타일</a>
+      <a class="pill" href="apply.html"><span class="dot"></span>참여자 모집 중</a>
+    </nav>
   </div>
 </header>
 
@@ -49,16 +45,19 @@
       <svg viewBox="0 0 720 220" role="img" aria-label="SOMETHING 로고">
         <ellipse cx="360" cy="112" rx="330" ry="62" transform="rotate(-6 360 112)" fill="none" stroke="#1c0d14" stroke-width="1.6"/>
         <text x="360" y="140" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="92" letter-spacing="2" fill="#1c0d14">SOMETHING</text>
-        <use class="spark" href="#spark" x="640" y="34" width="26" height="26" fill="#1c0d14"/>
-        <use class="spark" href="#spark" x="38" y="150" width="32" height="32" fill="#1c0d14"/>
-        <use class="spark" href="#spark" x="70" y="40" width="16" height="16" fill="#fff"/>
-        <use class="spark" href="#spark" x="660" y="170" width="14" height="14" fill="#fff"/>
+        <g transform="translate(653 47) scale(1.3)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#1c0d14"/></g>
+        <g transform="translate(54 166) scale(1.6)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#1c0d14"/></g>
+        <g transform="translate(78 48) scale(0.8)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#fff"/></g>
+        <g transform="translate(667 177) scale(0.7)"><path class="tw" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="#fff"/></g>
       </svg>
       <p class="label">Digital Media</p>
       <p class="roles"><span class="hl" id="role" aria-hidden="true">연애</span><span class="sr-only">연애, 관계, 소통</span>의 언어를 분석합니다</p>
       <button class="pause" type="button" id="pause" aria-pressed="false">Ⅱ 움직임 멈추기</button>
       <p class="lead">사람과 사람 사이에 오가는 <strong>‘무언가’</strong>를 들여다봅니다.<br>연애에서 시작해, 관계와 소통을 분석합니다.</p>
-      <a class="btn" href="#recruit">리서치 참여하기 <span class="arrow" aria-hidden="true">↗</span></a>
+      <div class="hero-actions">
+        <a class="btn" href="#recruit">리서치 참여하기 <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="style-test.html">나의 스타일 테스트 <span class="arrow" aria-hidden="true">♡</span></a>
+      </div>
     </div>
 
     <section id="about" class="reveal">
@@ -264,7 +263,7 @@
       [hero.querySelector("svg"), "LOGO", "c-ink"],
       [hero.querySelector(".roles"), "WORD", "c-pink"],
       [hero.querySelector(".lead"), "STORY", "c-white"],
-      [hero.querySelector(".btn"), "ACTION", "c-soft"],
+      [hero.querySelector(".hero-actions"), "ACTION", "c-soft"],
     ];
     const done = jobs.map(([el, name, color], n) => {
       // 글줄은 블록 전체 폭 대신 실제 글자가 차지한 만큼만 틀로 감쌈
