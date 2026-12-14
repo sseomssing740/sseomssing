@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36312125/README.md)
 # SOMETHING 회사 사이트
 
 GitHub Pages로 공개하는 정적 사이트입니다. 참여 신청 내용은 구글 시트에 저장되고, 운영자는 사이트의 운영자 페이지에서 비밀번호로 로그인해 확인합니다.
