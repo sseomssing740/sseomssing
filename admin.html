@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214b">
+<link rel="stylesheet" href="style.css?v=20261214c">
 </head>
 <body>
 <header>
@@ -49,15 +49,26 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <div class="card table-wrap" id="tab-style" hidden>
-      <table>
-        <thead><tr id="style-head"></tr></thead>
-        <tbody id="style-rows"></tbody>
-      </table>
+    <div id="tab-style" hidden>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr id="style-head"></tr></thead>
+          <tbody id="style-rows"></tbody>
+        </table>
+      </div>
+      <!-- 한 사람의 문항별 응답 -->
+      <section class="card detail" id="detail" hidden tabindex="-1">
+        <div class="detail-top">
+          <h3 id="detail-title"></h3>
+          <button class="link-btn" type="button" id="detail-close">닫기</button>
+        </div>
+        <div id="detail-body"></div>
+      </section>
     </div>
   </div>
 </main>
 
+<script src="style-questions.js?v=20261214c"></script>
 <script>
   // apply.html과 같은 구글 Apps Script 웹 앱 주소
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmaII2VEMr-jTwfeiEzPG9x_i0iGwrbwVPBDh_pmNi5z9Tt2RSiuNIP7LvK5-qIV0Y9g/exec";
@@ -94,9 +105,45 @@
     table("style-head", "style-rows", style.headers, style.rows,
       data.style ? "아직 테스트 결과가 없습니다." : "Apps Script를 새 버전으로 배포하면 테스트 결과가 보여요.", "answers");
     $("style-count").textContent = style.rows.length;
+    // 마지막 칸(81개 응답 숫자)을 '응답 보기' 버튼으로 바꿈
+    if (data.style) [...$("style-rows").children].forEach((tr, i) => {
+      const row = style.rows[i];
+      const b = cell("button", "응답 보기");
+      b.type = "button";
+      b.className = "link-btn";
+      b.addEventListener("click", () => showDetail(row));
+      tr.lastChild.replaceChildren(b);
+    });
+    $("detail").hidden = true;
     $("login").hidden = true;
     $("list").hidden = false;
   }
+
+  // 응답 문자열의 i번째 숫자 = 테스트 화면 (i+1)번 문항 = ORDER[i]의 유형·문항
+  function showDetail(row) {
+    const answers = String(row[row.length - 1]);
+    $("detail-title").textContent = `${row[1] || "(이름 없음)"} · ${row[0]} · ${row[2]}`;
+    $("detail-body").replaceChildren(...TYPES.map((type, t) => {
+      const box = document.createElement("div");
+      box.className = "detail-type";
+      const picks = type.qs.map((_, q) => Number(answers[q * 9 + t]) || 0);
+      box.append(cell("h4", `${String(t + 1).padStart(2, "0")}. ${type.name} — ${picks.reduce((a, b) => a + b, 0)} / 45점`));
+      const ol = document.createElement("ol");
+      type.qs.forEach((text, q) => {
+        const v = picks[q];
+        const li = document.createElement("li");
+        li.append(cell("span", `Q${q * 9 + t + 1}`), cell("span", text), cell("b", v ? `${v} · ${SCALE[v - 1]}` : "-"));
+        li.dataset.v = v;
+        ol.append(li);
+      });
+      box.append(ol);
+      return box;
+    }));
+    $("detail").hidden = false;
+    $("detail").focus();
+    $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("detail-close").addEventListener("click", () => ($("detail").hidden = true));
 
   $("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
