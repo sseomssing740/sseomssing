@@ -378,7 +378,10 @@ input, textarea, select { cursor: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
-  .loader-line::after { transform: none; }
+  /* 로딩 게이지·첫 화면 틀 그리기는 짧은 1회 연출이라 '동작 줄이기'에서도 그대로 보여줌 */
+  .loader-line::after { animation: fill 1.2s .2s ease-in-out forwards !important; }
+  .loader { transition: opacity .7s ease, visibility .7s !important; }
+  .hero.drawing > *, .hero > .drawn { transition: opacity .5s ease, transform .5s ease !important; }
 }
 
 /* 신청 폼 · 운영자 페이지 */
