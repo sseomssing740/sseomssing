@@ -470,3 +470,17 @@ td.msg { min-width: 220px; white-space: pre-wrap; }
 .admin-tabs .btn { margin-top: 0; font: inherit; font-weight: 700; cursor: pointer; }
 #list > .link-btn { margin-right: 14px; }
 td.answers { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; min-width: 220px; }
+.detail { margin-top: 24px; padding: 28px; background: #fff; outline: none; scroll-margin-top: 90px; }
+.detail-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.detail-top h3 { margin: 0; font-size: 18px; }
+.detail-type h4 { margin: 24px 0 8px; font-size: 15px; }
+.detail-type ol { list-style: none; display: grid; gap: 2px; }
+.detail-type li { display: grid; grid-template-columns: 3.2em 1fr 11em; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: 14px; }
+.detail-type li:nth-child(odd) { background: var(--bg-soft); }
+.detail-type li span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail-type li[data-v="4"] b, .detail-type li[data-v="5"] b { color: var(--pink); }
+@media (max-width: 720px) {
+  .detail { padding: 20px 16px; }
+  .detail-type li { grid-template-columns: 3em 1fr; }
+  .detail-type li b { grid-column: 2; }
+}
